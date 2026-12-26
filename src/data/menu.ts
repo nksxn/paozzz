@@ -1,0 +1,550 @@
+import type { Dish, MenuItem } from '../types/menu'
+import type { categories, chinese } from './categories'
+type Extras = Partial<
+  Pick<
+    MenuItem,
+    'isSignature' | 'isFeatured' | 'isAvailable' | 'image' | 'imageAlt' | 'servingSize' | 'notes'
+  >
+> & { subcategoryId?: (typeof chinese)[number]['id'] }
+function dish(
+  categoryId: (typeof categories)[number]['id'],
+  sourcePage: number,
+  id: string,
+  name: string,
+  price: number | 'MRP',
+  description: string,
+  extras: Extras = {},
+): Dish {
+  return {
+    categoryId,
+    sourcePage,
+    id,
+    name,
+    description,
+    currency: 'INR',
+    dietaryType: 'vegetarian',
+    isFeatured: false,
+    isSignature: false,
+    sortOrder: 0,
+    ...extras,
+    ...(price === 'MRP'
+      ? { priceType: 'mrp' as const, price: null }
+      : { priceType: 'fixed' as const, price }),
+  }
+}
+export const menu: Dish[] = [
+  // Paozzz Vada Pao — PDF page 2
+  dish(
+    'vada',
+    2,
+    'og-vada-pao',
+    'OG Vada Pao',
+    30,
+    'The OG street-style favourite, straight from Mumbai.',
+    { isFeatured: true, image: 'images/menu/og-520.webp', imageAlt: 'Illustration of OG Vada Pao' },
+  ),
+  dish(
+    'vada',
+    2,
+    'schezwan-vada-pao',
+    'Schezwan Vada Pao',
+    45,
+    'Schezwan twist with bold, fiery desi vibes.',
+    {
+      isFeatured: true,
+      image: 'images/menu/schezwan.webp',
+      imageAlt: 'Illustration of Schezwan Vada Pao',
+    },
+  ),
+  dish(
+    'vada',
+    2,
+    'tandoori-vada-pao',
+    'Tandoori Vada Pao',
+    45,
+    'Smoky, tangy and totally irresistible.',
+  ),
+  dish('vada', 2, 'mayo-vada-pao', 'Mayo Vada Pao', 40, 'Creamy, dreamy and oh so satisfying.'),
+  dish(
+    'vada',
+    2,
+    'cheesy-affair-vada-pao',
+    'Cheesy Affair Vada Pao',
+    45,
+    'Oozing with molten cheese, love at first bite.',
+  ),
+  dish(
+    'vada',
+    2,
+    'cheesy-tandoor-delight-vada-pao',
+    'Cheesy Tandoor Delight Vada Pao',
+    50,
+    'Tandoori magic meets cheesy goodness.',
+    {
+      isFeatured: true,
+      image: 'images/menu/cheesy.webp',
+      imageAlt: 'Illustration of Cheesy Tandoor Delight Vada Pao',
+    },
+  ),
+
+  // Pao Bhaji — PDF page 2
+  dish(
+    'bhaji',
+    2,
+    'bombay-classic-pao-bhaji',
+    'Bombay Classic Pao Bhaji',
+    109,
+    'The OG street favourite, buttery and bold.',
+    {
+      isFeatured: true,
+      image: 'images/menu/bhaji.webp',
+      imageAlt: 'Illustration of Bombay Classic Pao Bhaji',
+    },
+  ),
+  dish(
+    'bhaji',
+    2,
+    'cheese-pao-bhaji',
+    'Cheese Pao Bhaji',
+    129,
+    'Loaded with molten cheese for that extra stretch of happiness.',
+  ),
+  dish(
+    'bhaji',
+    2,
+    'paneer-pao-bhaji',
+    'Paneer Pao Bhaji',
+    139,
+    'Soft paneer chunks with classic pao bhaji masala indulgence on a plate.',
+  ),
+
+  // Misal Pao — PDF page 2
+  dish(
+    'misal',
+    2,
+    'bombay-misal-pao',
+    'Bombay Misal Pao',
+    109,
+    'A fiery mix of spice, crunch and soul straight from the streets of Mumbai.',
+    {
+      isFeatured: true,
+      image: 'images/menu/misal.webp',
+      imageAlt: 'Illustration of Bombay Misal Pao',
+    },
+  ),
+
+  // Sandwiches — PDF page 3
+  dish(
+    'sandwich',
+    3,
+    'aloo-cheese-desi-sandwich',
+    'Aloo Cheese Desi Sandwich',
+    69,
+    'A street-style combo of spicy potato and gooey cheese.',
+  ),
+  dish(
+    'sandwich',
+    3,
+    'tandoori-chilli-sandwich',
+    'Tandoori Chilli Sandwich',
+    79,
+    'Smoky tandoor meets spicy chilli. Your new desi favourite.',
+  ),
+  dish(
+    'sandwich',
+    3,
+    'chilli-cheese-toast-buzz',
+    'Chilli Cheese Toast Buzz',
+    79,
+    'Fiery, cheesy and totally addictive. A toast with attitude.',
+  ),
+  dish(
+    'sandwich',
+    3,
+    'corn-cheese-sandwich',
+    'Corn & Cheese Sandwich',
+    89,
+    'Creamy, dreamy, and oh so smooth.',
+  ),
+  dish(
+    'sandwich',
+    3,
+    'paneerlicious-sandwich',
+    'Paneerlicious Sandwich',
+    99,
+    'Loaded with soft paneer and masala magic. Pure indulgence.',
+  ),
+  dish(
+    'sandwich',
+    3,
+    'paozzz-special-sandwich',
+    'Paozzz Special Sandwich',
+    119,
+    'Our house special, loaded with Paozzz flavour.',
+  ),
+
+  // Maggie — PDF page 3
+  dish('maggie', 3, 'veg-maggie', 'Veg Maggie', 59, ''),
+  dish('maggie', 3, 'cheese-maggie', 'Cheese Maggie', 79, ''),
+
+  // Sweet Corn — PDF page 3
+  dish('corn', 3, 'classic-sweet-corn', 'Classic Sweet Corn', 69, ''),
+  dish('corn', 3, 'peri-peri-sweet-corn', 'Peri Peri Sweet Corn', 89, ''),
+
+  // Sides & More — PDF page 3
+  dish('sides', 3, 'crispy-wafer-pao', 'Crispy Wafer Pao', 39, 'Crunchy pao with a snack attack.', {
+    servingSize: '1 piece',
+  }),
+  dish(
+    'sides',
+    3,
+    'classic-crunch-fries',
+    'Classic Crunch Fries',
+    69,
+    'Simple, golden and dangerously addictive.',
+  ),
+  dish(
+    'sides',
+    3,
+    'peri-peri-fire-fries',
+    'Peri Peri Fire Fries',
+    79,
+    'Hot, spicy and full of attitude, just like Mumbai streets.',
+  ),
+  dish(
+    'sides',
+    3,
+    'cheesy-melt-fries',
+    'Cheesy Melt Fries',
+    99,
+    'Loaded with creamy cheese in every bite.',
+  ),
+
+  // Chinese — PDF page 4
+  dish(
+    'chinese',
+    4,
+    'veg-noodles',
+    'Veg Noodles',
+    119,
+    'Noodles tossed with crunchy veggies, tasty sauces and mild spices.',
+    { subcategoryId: 'noodles' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'schezwan-noodles',
+    'Schezwan Noodles',
+    139,
+    'Hot and spicy noodles with fresh veggies and schezwan sauce.',
+    { subcategoryId: 'noodles' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'paneer-noodles',
+    'Paneer Noodles',
+    169,
+    'Noodles tossed with soft paneer cubes and crunchy vegetables.',
+    { subcategoryId: 'noodles' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'veg-fried-rice',
+    'Veg Fried Rice',
+    119,
+    'Rice tossed with crunchy vegetables, garlic and tasty sauce.',
+    { subcategoryId: 'rice' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'schezwan-fried-rice',
+    'Schezwan Fried Rice',
+    149,
+    'Bold and spicy, with veggies and schezwan sauce.',
+    { subcategoryId: 'rice' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'paneer-fried-rice',
+    'Paneer Fried Rice',
+    169,
+    'Soft paneer cubes, crunchy veggies and garlic. Filling and flavourful.',
+    { subcategoryId: 'rice' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'veg-manchurian-dry',
+    'Veg Manchurian Dry',
+    119,
+    'Crispy veg balls in spicy manchurian sauce.',
+    { subcategoryId: 'starters', servingSize: '6 pieces, serves 1–2' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'veg-manchurian-gravy',
+    'Veg Manchurian Gravy',
+    149,
+    'Soft veg balls in spicy gravy. Best with fried rice or noodles.',
+    { subcategoryId: 'starters' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'chilli-paneer-dry',
+    'Chilli Paneer Dry',
+    169,
+    'Paneer cubes with onions, capsicum, garlic and chilli sauce.',
+    { subcategoryId: 'starters' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'chilli-paneer-gravy',
+    'Chilli Paneer Gravy',
+    199,
+    'Paneer in a spicy gravy. Best with fried rice or noodles.',
+    { subcategoryId: 'starters' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'honey-chilli-potato',
+    'Honey Chilli Potato',
+    129,
+    'Crispy potato fingers in honey, chilli, garlic and sesame.',
+    { subcategoryId: 'starters' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'veg-manchow-soup',
+    'Veg Manchow Soup',
+    79,
+    'Hot, spicy veg soup topped with crispy fried noodles.',
+    { subcategoryId: 'starters' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'veg-fried-rice-veg-noodles-veg-manchurian-gravy-half',
+    'Veg Fried Rice / Veg Noodles + Veg Manchurian Gravy (Half)',
+    199,
+    'Choose veg fried rice or veg noodles with a half Veg Manchurian gravy, packed in one box.',
+    { subcategoryId: 'combos' },
+  ),
+  dish(
+    'chinese',
+    4,
+    'chinese-platter-combo',
+    'Chinese Platter Combo',
+    199,
+    'Schezwan noodles + veg momos + 250 ml Coke.',
+    { subcategoryId: 'combos' },
+  ),
+
+  // Pizza — PDF page 5
+  dish(
+    'pizza',
+    5,
+    'paozza',
+    'Paozza',
+    149,
+    'Pao pizza. Pizza meets pao, the ultimate street-style mashup you did not know you needed.',
+    { isSignature: true },
+  ),
+  dish(
+    'pizza',
+    5,
+    'margherita-magic-pizza',
+    'Margherita Magic Pizza',
+    109,
+    'Simple, fresh and full of tomato-cheese charm.',
+    { servingSize: '7 inch' },
+  ),
+  dish(
+    'pizza',
+    5,
+    'capsicum-cheese-craze-pizza',
+    'Capsicum Cheese Craze Pizza',
+    139,
+    'Crunchy, colourful and totally cheesy. Veggie lovers, rejoice.',
+    { servingSize: '7 inch' },
+  ),
+  dish(
+    'pizza',
+    5,
+    'onion-cheese-blast-pizza',
+    'Onion Cheese Blast Pizza',
+    139,
+    'Sweet onions and molten cheese. Pure delight.',
+    { servingSize: '7 inch' },
+  ),
+  dish('pizza', 5, 'sweet-corn-pizza', 'Sweet Corn Pizza', 149, 'Golden corn pizza with cheese.'),
+  dish(
+    'pizza',
+    5,
+    'classic-triple-cheese-pizza',
+    'Classic Triple Cheese Pizza',
+    169,
+    'Golden crust, cheesy goodness. A must-try for every pizza lover.',
+    { servingSize: '7 inch' },
+  ),
+  dish(
+    'pizza',
+    5,
+    'paneerlicious-pizza',
+    'Paneerlicious Pizza',
+    189,
+    'Soft paneer chunks with cheesy heaven. A desi twist you all love.',
+    { servingSize: '7 inch' },
+  ),
+  dish(
+    'pizza',
+    5,
+    'farmhouse-fiesta-pizza',
+    'Farmhouse Fiesta Pizza',
+    239,
+    'Loaded with garden goodness. Veggie overload done right.',
+    { servingSize: '7 inch' },
+  ),
+
+  // Momos — PDF page 6
+  dish(
+    'momos',
+    6,
+    'desi-veg-momos',
+    'Desi Veg Momos',
+    79,
+    'Classic steamed goodness with a full-on Indian tadka.',
+  ),
+  dish(
+    'momos',
+    6,
+    'paneer-momos',
+    'Paneer Momos',
+    99,
+    'Soft, juicy and packed with paneerlicious flavour.',
+  ),
+  dish(
+    'momos',
+    6,
+    'cheesy-corn-steamed-momos',
+    'Cheesy Corn Steamed Momos',
+    119,
+    'Corn and cheese. A creamy, dreamy delight in every bite.',
+  ),
+  dish(
+    'momos',
+    6,
+    'kurkure-veg-momos',
+    'Kurkure Veg Momos',
+    129,
+    'Crispy outside, spicy inside. Total crunch goals.',
+  ),
+  dish(
+    'momos',
+    6,
+    'kurkure-paneer-momos',
+    'Kurkure Paneer Momos',
+    149,
+    'Paneer meets crunch. A match made in snack heaven.',
+  ),
+
+  // Cigar Rolls — PDF page 6
+  dish(
+    'rolls',
+    6,
+    'veg-cigar-roll',
+    'Veg Cigar Roll',
+    89,
+    'Crispy rolls bursting with flavour. Snack attack guaranteed.',
+  ),
+  dish(
+    'rolls',
+    6,
+    'paneer-cigar-roll',
+    'Paneer Cigar Roll',
+    109,
+    'Smoky, creamy and rolled to perfection.',
+  ),
+
+  // Hot & Easy — PDF page 6
+  dish('hot', 6, 'chai-tea', 'Chai / Tea', 25, ''),
+  dish('hot', 6, 'coffee', 'Coffee', 40, ''),
+  dish('hot', 6, 'bread-butter', 'Bread & Butter', 45, ''),
+  dish('hot', 6, 'water-cold-drink', 'Water / Cold Drink', 'MRP', ''),
+
+  // Mojitos & Mocktails — PDF page 7
+  dish(
+    'mojitos',
+    7,
+    'virgin-magic-mojito',
+    'Virgin Magic Mojito',
+    59,
+    'Minty, zesty and oh so refreshing.',
+  ),
+  dish('mojitos', 7, 'lemon-soda', 'Lemon Soda', 59, 'Fresh, fizzy and tangy lemon cooler.'),
+  dish(
+    'mojitos',
+    7,
+    'blue-lagoon-splash',
+    'Blue Lagoon Splash',
+    69,
+    'Cool, refreshing and insta-worthy.',
+  ),
+  dish(
+    'mojitos',
+    7,
+    'strawberry-chill',
+    'Strawberry Chill',
+    69,
+    'Sweet, fruity and totally sip-worthy.',
+  ),
+  dish('mojitos', 7, 'kala-khatta', 'Kala Khatta', 79, 'Tangy desi cooler.'),
+
+  // Shakes — PDF page 7
+  dish(
+    'shakes',
+    7,
+    'vanilla-vibe-milkshake',
+    'Vanilla Vibe Milkshake',
+    99,
+    'Vanilla ice cream shake.',
+  ),
+  dish(
+    'shakes',
+    7,
+    'choco-heaven-milkshake',
+    'Choco Heaven Milkshake',
+    99,
+    'Chocolate-flavoured shake.',
+  ),
+  dish('shakes', 7, 'strawberry-shake', 'Strawberry Shake', 99, 'Sweet, fruity strawberry shake.'),
+  dish(
+    'shakes',
+    7,
+    'oreo-overload-milkshake',
+    'Oreo Overload Milkshake',
+    119,
+    'Oreo biscuit shake.',
+  ),
+  dish('shakes', 7, 'kitkat-milkshake', 'KitKat Milkshake', 129, 'KitKat chocolate in a shake.'),
+
+  // Cold Coffee — PDF page 7
+  dish('coffee', 7, 'classic-cold-coffee', 'Classic Cold Coffee', 89, ''),
+  dish('coffee', 7, 'with-vanilla-ice-cream', 'With Vanilla Ice Cream', 99, ''),
+].map((entry, i) => ({ ...entry, sortOrder: i + 1 }))
+export const featured = menu.filter((item) => item.isFeatured)
+export const signature = menu.find((item) => item.isSignature)!
+export const startingPrice = Math.min(
+  ...menu
+    .filter((item) => item.categoryId === 'vada' && item.isAvailable !== false)
+    .flatMap((item) => (item.priceType === 'fixed' ? [item.price] : [])),
+)
+export const formatPrice = (item: Dish) => (item.priceType === 'mrp' ? 'MRP' : '₹' + item.price)

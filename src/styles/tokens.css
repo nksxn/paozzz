@@ -1,0 +1,21 @@
+:root {
+  --purple: #441e57;
+  --deep: #351444;
+  --gold: #fbbb14;
+  --cream: #fff7e6;
+  --red: #eb4024;
+  --text: #232a23;
+  --muted: #624f57;
+  --border: #d8c8b0;
+  --surface: #fffdf7;
+  --success: #207333;
+  --error: #941e13;
+  --body: Poppins, Arial, sans-serif;
+  --display: 'Fraunces Variable', Georgia, serif;
+  --script: Kalam, cursive;
+  --radius: 16px;
+  --gutter: clamp(18px, 6vw, 96px);
+  --space: clamp(62px, 7vw, 108px);
+  --shadow: 0 5px 0 var(--purple);
+  --header: 94px;
+}

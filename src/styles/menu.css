@@ -1,0 +1,250 @@
+#menu-browse {
+  margin-top: 28px;
+}
+.search-row,
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.search-row {
+  justify-content: space-between;
+}
+.search-row .search {
+  max-width: 620px;
+  padding: 10px 16px;
+  color: var(--purple);
+  margin: 0;
+}
+.search input {
+  width: 100%;
+  min-width: 0;
+}
+.search input::placeholder {
+  color: var(--muted);
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.search:focus-within {
+  outline: 2px solid var(--purple);
+}
+.search input:focus-visible {
+  outline: none;
+}
+.reset {
+  color: var(--purple);
+  flex: none;
+  font-size: 14px;
+  min-height: 44px;
+}
+.quick,
+.categories {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  overflow: auto;
+  padding: 6px;
+  gap: 8px;
+}
+.quick {
+  margin: 12px -6px 22px;
+}
+.quick button,
+.categories button {
+  flex: none;
+  color: var(--purple);
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 22px;
+  white-space: nowrap;
+  min-height: 42px;
+}
+.quick button {
+  border: 1px solid var(--purple);
+}
+.quick button:hover,
+.quick button[aria-pressed='true'] {
+  background: var(--purple);
+  color: var(--cream);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 32px;
+}
+.categories {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header) + 8px);
+  max-height: calc(100dvh - var(--header) - 24px);
+  gap: 1px;
+  border-left: 1px solid var(--border);
+}
+.categories button {
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.categories button:hover,
+.categories button[aria-pressed='true'] {
+  background: var(--gold);
+}
+.results > p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.category {
+  margin-bottom: 38px;
+  animation: arrive 0.22s;
+}
+.category h3,
+.subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: var(--purple);
+  color: var(--gold);
+  padding: 14px 20px;
+}
+.category h3 span,
+.subhead span {
+  color: var(--cream);
+  font: 600 12px/1.5 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+.listing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+}
+.listing li {
+  padding: 20px 0;
+}
+.listing li > div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.listing h4 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.listing .leader {
+  flex: 1;
+  min-width: 8px;
+  border-bottom: 2px dotted #ad947b;
+}
+.listing .veg {
+  width: 14px;
+  height: 14px;
+  align-self: start;
+  margin-top: 6px;
+}
+.listing .veg:before {
+  width: 7px;
+  height: 7px;
+}
+.listing p,
+.listing small {
+  margin: 5px 0 0 23px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.signature {
+  color: var(--error);
+  margin-left: 23px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.subhead {
+  margin-top: 22px;
+  color: var(--purple);
+  background: none;
+  border-radius: 0;
+  border-bottom: 2px solid;
+  padding: 8px 0;
+  font-weight: 700;
+}
+.subhead span {
+  color: var(--purple);
+}
+@media (max-width: 1070px) {
+  .listing {
+    grid-template-columns: 1fr;
+  }
+  .menu-grid {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .menu-grid {
+    display: block;
+  }
+  .categories {
+    margin: 0 -5vw 15px;
+    padding: 8px 5vw;
+    flex-direction: row;
+    top: var(--header);
+    z-index: 3;
+    background: var(--cream);
+    border-left: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .quick {
+    margin-bottom: 0;
+  }
+  .quick button,
+  .categories button {
+    font-size: 13px;
+  }
+  .category h3,
+  .subhead {
+    flex-wrap: wrap;
+    gap: 5px 14px;
+  }
+  .category h3 {
+    padding: 13px 14px;
+  }
+  .category h3 span,
+  .subhead span {
+    font-size: 10px;
+  }
+  .listing li {
+    padding: 12px 0;
+  }
+  .listing .price {
+    font-size: 0.93rem;
+    padding-inline: 10px;
+  }
+  .listing p {
+    font-size: 13px;
+  }
+  #menu .actions {
+    font-size: 13px;
+  }
+  .search-row .search {
+    padding-inline: 10px;
+  }
+  .search svg {
+    width: 17px;
+  }
+  .search-row {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .search-row .reset {
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .quick {
+    margin-top: 0;
+  }
+}

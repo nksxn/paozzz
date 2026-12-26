@@ -1,0 +1,37 @@
+export const franchise = {
+  available: true,
+  endpoint: import.meta.env.VITE_FRANCHISE_API_URL || '',
+  showFormats: false,
+  formats: [
+    ['Paozzz Express', 'Compact takeaway or kiosk'],
+    ['Paozzz Street', 'Standard QSR'],
+    ['Paozzz Café', 'Larger dine-in outlet'],
+  ],
+  support: [
+    'Outlet setup guidance',
+    'Menu standardization',
+    'Recipe and preparation training',
+    'Staff training',
+    'Branding guidelines',
+    'Marketing guidance',
+    'Operational procedures',
+    'Supply-chain guidance',
+  ],
+  terms: {
+    'Franchise fee': '',
+    'Total initial investment': '',
+    'Minimum outlet area': '',
+    'Royalty structure': '',
+    'Agreement duration': '',
+    'Setup timeline': '',
+    'Training duration': '',
+    'Marketing support': '',
+  },
+  steps: [
+    'Submit Your Enquiry',
+    'Connect With Our Team',
+    'Discuss Location and Investment',
+    'Evaluate the Partnership',
+    'Plan Your Paozzz Outlet',
+  ],
+}
