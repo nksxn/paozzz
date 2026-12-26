@@ -42,7 +42,7 @@
   "scripts": {
     "dev": "vite",
     "lint": "eslint .",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/prerender.tsx --outDir .audit/ssr && node .audit/ssr/prerender.js",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "test": "vitest run",
     "preview": "vite preview",
     "browser": "node scripts/browser.mjs",
